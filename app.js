@@ -4,9 +4,9 @@ const modal=document.querySelector('#player');
 const video=document.querySelector('#player-video');
 let projects=[],current=-1,lastFocus=null,visible=[];
 const TABS={short:['AI-Powered Edits','Educational','Ads & UGC','Creative Edits'],long:['Long Form']};
-let tab=location.hash==='#short-form'?'short':'long';
+let tab=location.hash==='#long-form'?'long':'short';
 const tabButtons=document.querySelectorAll('[data-tab]');
-tabButtons.forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;history.replaceState(null,'',tab==='short'?'#short-form':'#work');render()}));
+tabButtons.forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;history.replaceState(null,'',tab==='long'?'#long-form':'#work');render()}));
 const duration=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
 function render(){
  tabButtons.forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
